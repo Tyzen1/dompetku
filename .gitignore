@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Lingkungan virtual
+.venv/
+venv/
+env/
+
+# Pengujian dan cakupan
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Berkas data dan keluaran lokal (tidak ikut di-commit)
+data/
+outbox/
+*.log
+
+# IDE
+.idea/
+.vscode/
