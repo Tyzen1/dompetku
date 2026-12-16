@@ -31,6 +31,9 @@ class PeringatanAnggaran:
 class LayananAnggaran:
     """Menghitung pemakaian anggaran bulan berjalan dan menyusun peringatan."""
 
+    AMBANG_PERINGATAN = Decimal("80")   # mulai memperingatkan saat pemakaian >= 80%
+    AMBANG_TERLAMPAUI = Decimal("100")  # status terlampaui saat pemakaian >= 100%
+
     def __init__(self, pembaca: PembacaTransaksi, batas_bulanan: Mapping[Kategori, Decimal]) -> None:
         self._pembaca = pembaca
         self._batas = dict(batas_bulanan)
@@ -58,9 +61,9 @@ class LayananAnggaran:
             if pakai <= 0:
                 continue
             persen = pakai / batas * 100
-            if persen >= 100:
+            if persen >= self.AMBANG_TERLAMPAUI:
                 status = "terlampaui"
-            elif persen >= 80:
+            elif persen >= self.AMBANG_PERINGATAN:
                 status = "hampir"
             else:
                 continue
