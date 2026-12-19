@@ -77,3 +77,15 @@ def test_transaksi_tidak_sah_tidak_meninggalkan_data(lingkup):
         dompet.catat("pengeluaran", "-5", "makanan", HARI)
     assert repositori.semua() == []
     assert not jalur_outbox.exists() or jalur_outbox.read_text(encoding="utf-8") == ""
+
+
+def test_demo_cli_berjalan_tanpa_galat_dan_menampilkan_laporan(capsys):
+    """US-08: satu perintah demo menampilkan peringatan dan laporan akhir."""
+    from dompetku.cli import jalankan_demo
+
+    jalankan_demo()
+    keluaran = capsys.readouterr().out
+    assert "DEMO DOMPETKU" in keluaran
+    assert "Peringatan Anggaran" in keluaran
+    assert "LAPORAN DOMPETKU" in keluaran
+    assert "Total Pemasukan" in keluaran
