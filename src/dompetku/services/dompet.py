@@ -63,7 +63,13 @@ class LayananDompet:
 
         peringatan: list[PeringatanAnggaran] = []
         if self._anggaran is not None and transaksi.tipe is TipeTransaksi.PENGELUARAN:
-            peringatan = self._anggaran.peringatan_bulan_ini(hari_ini=transaksi.tanggal)
+            # Hanya kategori yang baru dicatat yang dievaluasi agar tidak ada
+            # peringatan lama yang dikirim ulang pada transaksi berikutnya.
+            peringatan = [
+                satu
+                for satu in self._anggaran.peringatan_bulan_ini(hari_ini=transaksi.tanggal)
+                if satu.kategori is transaksi.kategori
+            ]
             for satu in peringatan:
                 self._siarkan(satu)
         return transaksi, peringatan
